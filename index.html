@@ -2,7 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<script>
+/* 固定页面比例：禁止移动端双指缩放 / 双击放大 / 手势缩放 */
+(function(){
+  document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+  document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});
+  document.addEventListener('gestureend',function(e){e.preventDefault()},{passive:false});
+  document.addEventListener('touchstart',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+  document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+  document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
+})();
+</script>
 <title>张荣城 · 3D 动态视觉 / AI 视频设计师 · 作品集 2026</title>
 <meta name="description" content="张荣城 · 3D 动态视觉 / AI 视频设计师作品集 2026：3D 与 AI+3D 产品视频、商业渲染与海外营销海报。">
 <meta name="author" content="张荣城">
@@ -26,7 +37,7 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);
   font-size:15px;line-height:1.65;overflow-x:hidden;
@@ -446,7 +457,7 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   .edu{grid-template-columns:1fr}
   .flowline{padding:14px 16px;gap:8px 14px}
   .flowline ol{flex:1 1 100%;order:3;padding-bottom:2px}
-  .flowline .fl-note{order:4;width:auto}
+  .flowline .fl-note{order:4;flex:1 1 100%;width:auto;white-space:normal;line-height:1.6}
 }
 
 /* ---------- footer ---------- */
