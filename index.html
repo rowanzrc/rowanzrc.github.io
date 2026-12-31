@@ -461,6 +461,55 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   .flowline .fl-note{order:4;flex:1 1 100%;width:auto;white-space:normal;line-height:1.6}
 }
 
+/* ---------- featured reel ---------- */
+.reel{background:radial-gradient(900px 480px at 84% 0%, rgba(182,240,58,.07), transparent 70%)}
+.reel-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:center}
+.reel-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0B1016;cursor:pointer;isolation:isolate;box-shadow:0 30px 70px -34px rgba(0,0,0,.95);outline:none;text-align:left}
+.reel-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .35s;pointer-events:none;z-index:5}
+.reel-cover:hover::after,.reel-cover:focus-visible::after{box-shadow:inset 0 0 0 1px rgba(182,240,58,.65)}
+.reel-cover:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.reel-img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.reel-cover:hover .reel-img{transform:scale(1.035)}
+.reel-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,11,.42) 0%,rgba(5,8,11,0) 22%,rgba(5,8,11,0) 55%,rgba(5,8,11,.9) 100%)}
+.reel-top{position:absolute;left:16px;right:16px;top:15px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.reel-dur{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.1em;color:#EDF3F8;background:rgba(6,9,12,.66);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.reel-cap{position:absolute;left:20px;bottom:18px;z-index:3;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.reel-cap b{font-size:clamp(16px,1.7vw,22px);font-weight:800;letter-spacing:.04em;color:#fff}
+.reel-cap i{font-style:normal;font-family:var(--num);font-size:11px;letter-spacing:.18em;color:rgba(230,238,245,.72);text-transform:uppercase}
+.reel-play{position:absolute;right:18px;bottom:16px;z-index:3;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#0A1004;box-shadow:0 12px 34px -10px rgba(182,240,58,.8);transition:transform .35s var(--ease),background .3s;pointer-events:none}
+.reel-cover:hover .reel-play,.reel-cover:focus-visible .reel-play{transform:scale(1.09);background:#C8FF55}
+.reel-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.reel-info .no{display:flex;align-items:center;gap:12px;font-family:var(--num);font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--lime)}
+.reel-info .no::before{content:"";width:30px;height:1px;background:var(--lime)}
+.reel-info h2{margin:14px 0 0;font-size:clamp(28px,3.2vw,44px);font-weight:900;line-height:1.12;letter-spacing:.01em}
+.reel-info h2 em{display:block;margin-top:6px;font-style:normal;font-family:var(--num);font-size:.42em;font-weight:600;letter-spacing:.14em;color:var(--dim2)}
+.reel-en{margin-top:12px;font-family:var(--num);font-size:11px;letter-spacing:.2em;color:var(--dim2);text-transform:uppercase}
+.reel-d{margin-top:16px;font-size:14px;line-height:1.88;color:#A9B9C8}
+.reel-role{margin-top:16px;padding:9px 12px;border-left:2px solid var(--lime);border-radius:0 8px 8px 0;background:rgba(182,240,58,.07);font-size:11.5px;line-height:1.6;color:#C8E4A0;letter-spacing:.02em}
+.reel-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.reel-tags span{font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15);color:#CBD6E1;letter-spacing:.04em}
+.reel-meta{margin-top:18px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.reel-meta div{background:#0B1117;padding:10px 12px;min-width:0}
+.reel-meta dt{font-family:var(--num);font-size:10px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase}
+.reel-meta dd{margin-top:4px;font-family:var(--num);font-size:12.5px;font-weight:600;color:#E8EFF6;letter-spacing:.02em;white-space:nowrap}
+.reel-cta{margin-top:20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.reel-hint{font-size:11.5px;color:var(--dim2);letter-spacing:.03em}
+@media(max-width:640px){
+  .reel-top{justify-content:flex-end}
+  .reel-top .tag{display:none}
+}
+@media(max-width:980px){
+  .reel-grid{grid-template-columns:1fr;gap:24px}
+  .reel-info h2{font-size:clamp(26px,6vw,38px)}
+}
+@media(max-width:560px){
+  .reel-meta{grid-template-columns:repeat(2,1fr)}
+  .reel-play{width:52px;height:52px;right:12px;bottom:12px}
+  .reel-cap{left:14px;bottom:13px}
+  .reel-top{left:12px;right:12px;top:12px}
+  .reel-d{font-size:13.5px}
+}
+
 /* ---------- footer ---------- */
 .foot{position:relative;padding:clamp(70px,8vw,120px) 0 40px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(182,240,58,.045),transparent 34%)}
 .foot h2{margin:22px 0 0;font-size:clamp(32px,5vw,76px);font-weight:900;line-height:1.12;letter-spacing:.01em}
@@ -603,6 +652,47 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
         下载简历 PDF
       </a>
       <a class="btn btn-ghost" href="#films">浏览全部作品 <span>↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED REEL ============ -->
+<section class="sec reel" id="reel">
+  <div class="wrap">
+    <div class="reel-grid">
+      <button class="reel-cover reveal" id="reelCover" type="button" aria-label="播放个人精选影片：2026 SHOWREEL，4K，70 秒">
+        <img class="reel-img" id="reelImg" alt="2026 SHOWREEL 封面：CREATIVE AGENCY PORTFOLIO SHOWREEL" width="1600" height="900" loading="lazy" decoding="async">
+        <span class="reel-shade" aria-hidden="true"></span>
+        <span class="reel-top">
+          <span class="tag lime">SHOWREEL · 4K</span>
+          <span class="reel-dur">01:10</span>
+        </span>
+        <span class="reel-cap"><b>个人精选影片</b><i>70s · 4K 原画 · 16:9</i></span>
+        <span class="reel-play" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        </span>
+      </button>
+      <div class="reel-info reveal" style="--d:90ms">
+        <div class="no">FEATURED / SHOWREEL 2026</div>
+        <h2>个人精选影片<em>SHOWREEL 2026</em></h2>
+        <p class="reel-en">CREATIVE AGENCY PORTFOLIO SHOWREEL · 2026–2027</p>
+        <p class="reel-d">70 秒个人 Showreel：以「CREATIVE AGENCY PORTFOLIO SHOWREEL」英文字标开场，按「AI + RENDERING PRODUCT VIDEOS → CROSS-CATEGORY VIDEOS → COMPLETE PRODUCT PRODUCTION」三段推进，快切 3D 产品影片、AI 渲染、跨品类短片与海报作品，收在「PORTFOLIO / THANKS FOR WATCHING」。4K 原画输出，配乐完整保留。</p>
+        <p class="reel-role">独立完成 · 选片 / 剪辑 / 动效包装</p>
+        <div class="reel-tags"><span>个人 Reel</span><span>4K 原画</span><span>70s</span><span>剪辑 / 包装</span></div>
+        <dl class="reel-meta">
+          <div><dt>时长</dt><dd>70s</dd></div>
+          <div><dt>分辨率</dt><dd>4K · 3840×2160</dd></div>
+          <div><dt>帧率</dt><dd>30 fps</dd></div>
+          <div><dt>画幅 / 音轨</dt><dd>16:9 · 立体声</dd></div>
+        </dl>
+        <div class="reel-cta">
+          <button class="btn btn-lime" id="reelPlay" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            播放精选影片
+          </button>
+          <span class="reel-hint">点击后全屏灯箱播放 · 4K 原画按需加载</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1235,6 +1325,12 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   /* hero play button */
   var bp = $('#btnPlay');
   if (bp) bp.addEventListener('click', function () { openReel(); });
+
+  /* featured reel：封面 + 播放按钮 */
+  var reelImg = $('#reelImg');
+  if (reelImg && D.reel) reelImg.src = D.reel.p;
+  var reelCoverEl = $('#reelCover'); if (reelCoverEl) reelCoverEl.addEventListener('click', function () { openReel(); });
+  var reelPlayEl = $('#reelPlay'); if (reelPlayEl) reelPlayEl.addEventListener('click', function () { openReel(); });
 
   /* ---------------- process case：一条片子的诞生 ---------------- */
   (function initCase() {
