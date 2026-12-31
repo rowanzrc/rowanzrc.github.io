@@ -470,7 +470,7 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .reel-cover:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .reel-img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
 .reel-cover:hover .reel-img{transform:scale(1.035)}
-.reel-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,11,.42) 0%,rgba(5,8,11,0) 22%,rgba(5,8,11,0) 55%,rgba(5,8,11,.9) 100%)}
+.reel-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,11,.3) 0%,rgba(5,8,11,0) 22%,rgba(5,8,11,0) 66%,rgba(5,8,11,.72) 100%)}
 .reel-top{position:absolute;left:16px;right:16px;top:15px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
 .reel-dur{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.1em;color:#EDF3F8;background:rgba(6,9,12,.66);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .reel-cap{position:absolute;left:20px;bottom:18px;z-index:3;display:flex;flex-direction:column;gap:4px;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.6)}
@@ -488,10 +488,6 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .reel-role{margin-top:16px;padding:9px 12px;border-left:2px solid var(--lime);border-radius:0 8px 8px 0;background:rgba(182,240,58,.07);font-size:11.5px;line-height:1.6;color:#C8E4A0;letter-spacing:.02em}
 .reel-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .reel-tags span{font-size:11.5px;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15);color:#CBD6E1;letter-spacing:.04em}
-.reel-meta{margin-top:18px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.reel-meta div{background:#0B1117;padding:10px 12px;min-width:0}
-.reel-meta dt{font-family:var(--num);font-size:10px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase}
-.reel-meta dd{margin-top:4px;font-family:var(--num);font-size:12.5px;font-weight:600;color:#E8EFF6;letter-spacing:.02em;white-space:nowrap}
 .reel-cta{margin-top:20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .reel-hint{font-size:11.5px;color:var(--dim2);letter-spacing:.03em}
 @media(max-width:640px){
@@ -503,7 +499,6 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   .reel-info h2{font-size:clamp(26px,6vw,38px)}
 }
 @media(max-width:560px){
-  .reel-meta{grid-template-columns:repeat(2,1fr)}
   .reel-play{width:52px;height:52px;right:12px;bottom:12px}
   .reel-cap{left:14px;bottom:13px}
   .reel-top{left:12px;right:12px;top:12px}
@@ -661,13 +656,12 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   <div class="wrap">
     <div class="reel-grid">
       <button class="reel-cover reveal" id="reelCover" type="button" aria-label="播放个人精选影片：2026 SHOWREEL，4K，70 秒">
-        <img class="reel-img" id="reelImg" alt="2026 SHOWREEL 封面：CREATIVE AGENCY PORTFOLIO SHOWREEL" width="1600" height="900" loading="lazy" decoding="async">
+        <img class="reel-img" id="reelImg" alt="2026 SHOWREEL 封面（视频首帧）：VISUALS 2026 SHOWREEL · ROWAN" width="1600" height="900" loading="lazy" decoding="async">
         <span class="reel-shade" aria-hidden="true"></span>
         <span class="reel-top">
           <span class="tag lime">SHOWREEL · 4K</span>
           <span class="reel-dur">01:10</span>
         </span>
-        <span class="reel-cap"><b>个人精选影片</b><i>70s · 4K 原画 · 16:9</i></span>
         <span class="reel-play" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
         </span>
@@ -679,12 +673,6 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
         <p class="reel-d">70 秒个人 Showreel：以「CREATIVE AGENCY PORTFOLIO SHOWREEL」英文字标开场，按「AI + RENDERING PRODUCT VIDEOS → CROSS-CATEGORY VIDEOS → COMPLETE PRODUCT PRODUCTION」三段推进，快切 3D 产品影片、AI 渲染、跨品类短片与海报作品，收在「PORTFOLIO / THANKS FOR WATCHING」。4K 原画输出，配乐完整保留。</p>
         <p class="reel-role">独立完成 · 选片 / 剪辑 / 动效包装</p>
         <div class="reel-tags"><span>个人 Reel</span><span>4K 原画</span><span>70s</span><span>剪辑 / 包装</span></div>
-        <dl class="reel-meta">
-          <div><dt>时长</dt><dd>70s</dd></div>
-          <div><dt>分辨率</dt><dd>4K · 3840×2160</dd></div>
-          <div><dt>帧率</dt><dd>30 fps</dd></div>
-          <div><dt>画幅 / 音轨</dt><dd>16:9 · 立体声</dd></div>
-        </dl>
         <div class="reel-cta">
           <button class="btn btn-lime" id="reelPlay" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
